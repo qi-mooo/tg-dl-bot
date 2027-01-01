@@ -3,6 +3,8 @@ import asyncio
 import re
 import time
 from aiogram import Bot, Dispatcher, types, F
+from aiogram.client.session.aiohttp import AiohttpSession
+from proxy_config import parse_telethon_proxy, resolve_proxy_url
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from telethon import TelegramClient, events
 from telethon.tl.types import MessageMediaDocument, MessageMediaPhoto
@@ -23,10 +25,12 @@ SQL_DIR = os.path.join(os.path.dirname(__file__), 'sql')
 os.makedirs(SQL_DIR, exist_ok=True)
 DB_PATH = os.path.join(SQL_DIR, 'tgdlbot.db')
 
+PROXY_URL = resolve_proxy_url()
+
 # ====== 初始化 ======
-bot = Bot(token=BOT_TOKEN)
+bot = Bot(token=BOT_TOKEN, session=AiohttpSession(proxy=PROXY_URL) if PROXY_URL else None)
 dp = Dispatcher()
-userbot = TelegramClient(USER_SESSION, API_ID, API_HASH)
+userbot = TelegramClient(USER_SESSION, API_ID, API_HASH, proxy=parse_telethon_proxy(PROXY_URL))
 app = FastAPI()
 
 # ====== 内联键盘工具函数 ======

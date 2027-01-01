@@ -3,3 +3,5 @@ telethon
 fastapi
 uvicorn
 python-multipart
+aiohttp-socks
+python-socks[asyncio]

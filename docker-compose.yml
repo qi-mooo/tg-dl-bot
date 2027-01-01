@@ -10,6 +10,7 @@ services:
       - USER_SESSION=/app/session/userbot.session
       - DEFAULT_DOWNLOAD_DIR=/download
       - TGDLBOT_DB=/app/sql/tgdlbot.db
+      - PROXY_URL=
     volumes:
       - ./session:/app/session
       - ./download:/download
